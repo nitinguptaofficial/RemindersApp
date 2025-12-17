@@ -11,8 +11,18 @@ import 'react-native-gesture-handler';
 
 function App() {
   useEffect(() => {
-    // Initialize notifications on app startup
-    initializeNotifications();
+    // Initialize notification system on app startup
+    // This creates the notification channel and sets up foreground handlers
+    // Permission will be requested later when user creates their first reminder
+    const init = async () => {
+      try {
+        await initializeNotifications();
+        console.log('Notification system initialized');
+      } catch (error) {
+        console.warn('Failed to initialize notifications:', error);
+      }
+    };
+    init();
   }, []);
 
   return (

@@ -85,8 +85,20 @@ export const TasksScreen = () => {
           renderItem={({ item }) => (
             <TaskItem
               task={item}
-              onToggle={() => toggleTask(item.id)}
-              onDelete={() => deleteTask(item.id)}
+              onToggle={() => {
+                toggleTask(item.id);
+                // Cancel notification when task is marked as done
+                if (!item.completed && item.notificationFrequency) {
+                  cancelTaskNotification(item.id);
+                }
+              }}
+              onDelete={() => {
+                deleteTask(item.id);
+                // Cancel notification when task is deleted
+                if (item.notificationFrequency) {
+                  cancelTaskNotification(item.id);
+                }
+              }}
               onNotificationSettings={() => {
                 setSelectedTaskId(item.id);
                 setNotificationModalVisible(true);
